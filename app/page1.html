@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page 1 – ECS & Fargate</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1923; color: #fff; min-height: 100vh; padding: 2rem 1rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .nav { background: #1a2332; border-radius: 12px; padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .nav-brand { color: #FF9900; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 8px; }
+    .btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+    .btn-active { background: #FF9900; color: #1a2332; }
+    .btn-outline { background: transparent; color: #8a9bb0; border: 1px solid #8a9bb033; }
+    .hero { background: #1a2332; border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #FF9900; color: #1a2332; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; margin-bottom: 1rem; }
+    .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero p { color: #8a9bb0; font-size: 14px; line-height: 1.6; }
+    .section-label { font-size: 11px; font-weight: 700; color: #FF9900; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .card { background: #1a2332; border: 1px solid #ffffff11; border-radius: 12px; padding: 1rem 1.25rem; }
+    .icon-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 18px; }
+    .ic-o { background: #FF990022; }
+    .ic-b { background: #1a6fb522; }
+    .ic-t { background: #1D9E7522; }
+    .card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .card p { font-size: 12px; color: #8a9bb0; line-height: 1.6; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+    .compare-card { border-radius: 12px; padding: 1rem; }
+    .ec2 { background: #ffffff08; border: 1px solid #ffffff11; }
+    .fargate { background: #FF990011; border: 2px solid #FF9900; }
+    .compare-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; }
+    .ec2 h4 { color: #8a9bb0; }
+    .fargate h4 { color: #FF9900; }
+    .compare-card ul { padding-left: 1rem; }
+    .compare-card li { font-size: 12px; color: #8a9bb0; line-height: 1.8; }
+    .steps-card { background: #1a2332; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    .step { display: flex; gap: 12px; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid #ffffff0d; }
+    .step:last-child { border-bottom: none; }
+    .step-num { background: #FF9900; color: #1a2332; font-size: 11px; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .step h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .step p { font-size: 12px; color: #8a9bb0; line-height: 1.5; }
+    .pills { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+    .pill-o { background: #FF990022; color: #FF9900; }
+    .pill-b { background: #1a6fb522; color: #5ba3e8; }
+    code { background: #ffffff11; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="nav">
+      <span class="nav-brand">&#9729; AWS ECS Demo</span>
+      <div class="nav-links">
+        <span class="btn btn-active">Page 1 — ECS &amp; Fargate</span>
+        <a href="/page2" class="btn btn-outline">Page 2 — Architecture</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">MODULE 1</div>
+      <h1>Amazon ECS &amp; AWS Fargate</h1>
+      <p>Learn how ECS orchestrates containers and why Fargate removes the need to manage any underlying servers.</p>
+    </div>
+
+    <div class="section-label">Core concepts</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon-circle ic-o">&#128230;</div>
+        <h3>Container</h3>
+        <p>A lightweight, isolated package containing your app, its dependencies, and runtime — guaranteed to run the same anywhere.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle ic-b">&#128187;</div>
+        <h3>ECS cluster</h3>
+        <p>A logical grouping of tasks and services. Think of it as the office building — containers are the people working inside.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle ic-t">&#128196;</div>
+        <h3>Task definition</h3>
+        <p>The blueprint for your container — specifies which image, how much CPU and memory to allocate, and where to send logs.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle ic-o">&#9881;</div>
+        <h3>ECS service</h3>
+        <p>The manager that keeps a desired number of tasks running at all times, replacing any that crash automatically.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle ic-b">&#128260;</div>
+        <h3>Rolling deploy</h3>
+        <p>When you update an image, ECS brings new tasks up before taking old ones down — zero downtime for your users.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle ic-t">&#128200;</div>
+        <h3>Health checks</h3>
+        <p>The ALB pings <code>/health</code> on each container. Failed checks pull that task from rotation and trigger a replacement.</p>
+      </div>
+    </div>
+
+    <div class="section-label">EC2 launch type vs Fargate</div>
+    <div class="compare">
+      <div class="compare-card ec2">
+        <h4>EC2 launch type</h4>
+        <ul>
+          <li>You provision EC2 instances</li>
+          <li>You patch the OS</li>
+          <li>You manage capacity</li>
+          <li>You pay for idle servers</li>
+          <li>More control, more overhead</li>
+        </ul>
+      </div>
+      <div class="compare-card fargate">
+        <h4>&#10024; Fargate — used here</h4>
+        <ul>
+          <li>No servers to manage</li>
+          <li>AWS handles the OS</li>
+          <li>Pay per task, per second</li>
+          <li>Scales to zero automatically</li>
+          <li>Used in this project &#10003;</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">How a request reaches your container</div>
+    <div class="steps-card">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Browser sends request</h4>
+          <p>User navigates to your domain — e.g. <code>app.yourdomain.com/page1</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Route 53 resolves DNS</h4>
+          <p>The domain name is translated to the load balancer's IP address.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>ALB matches listener rule</h4>
+          <p>Path <code>/page1</code> matches the listener rule — traffic forwards to the page1 target group.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>Target group picks a healthy task</h4>
+          <p>One of your 2 running Fargate tasks receives the request via round-robin load balancing.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h4>Nginx serves the file</h4>
+          <p>Inside the container, Nginx matches <code>/page1</code> to <code>page1.html</code> and returns it to the browser.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Key configuration in this project</div>
+    <div class="pills">
+      <span class="pill pill-o">ECS Fargate</span>
+      <span class="pill pill-o">awsvpc networking</span>
+      <span class="pill pill-o">256 CPU / 512 MB</span>
+      <span class="pill pill-b">desired_count = 2</span>
+      <span class="pill pill-b">private subnets</span>
+      <span class="pill pill-b">CloudWatch logs</span>
+      <span class="pill pill-o">rolling deploy</span>
+      <span class="pill pill-o">circuit breaker enabled</span>
+    </div>
+
+  </div>
+</body>
+</html>

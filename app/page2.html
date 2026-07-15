@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page 2 – Full Architecture</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1923; color: #fff; min-height: 100vh; padding: 2rem 1rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .nav { background: #1a2332; border-radius: 12px; padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .nav-brand { color: #FF9900; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 8px; }
+    .btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+    .btn-active { background: #FF9900; color: #1a2332; }
+    .btn-outline { background: transparent; color: #8a9bb0; border: 1px solid #8a9bb033; }
+    .hero { background: #1a2332; border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #FF9900; color: #1a2332; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; margin-bottom: 1rem; }
+    .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero p { color: #8a9bb0; font-size: 14px; line-height: 1.6; }
+    .section-label { font-size: 11px; font-weight: 700; color: #FF9900; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .card { background: #1a2332; border: 1px solid #ffffff11; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    .counts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.5rem; }
+    .rc { background: #1a2332; border: 1px solid #ffffff11; border-radius: 10px; padding: 0.6rem 1rem; text-align: center; min-width: 70px; }
+    .rc-num { font-size: 22px; font-weight: 700; color: #FF9900; }
+    .rc-label { font-size: 11px; color: #8a9bb0; }
+    .layer { border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 8px; }
+    .l-internet { background: #FF990011; border: 1px solid #FF990033; }
+    .l-public { background: #1a6fb511; border: 1px solid #1a6fb533; }
+    .l-private { background: #1D9E7511; border: 1px solid #1D9E7533; }
+    .layer-label { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .l-internet .layer-label { color: #FF9900; }
+    .l-public .layer-label { color: #5ba3e8; }
+    .l-private .layer-label { color: #1D9E75; }
+    .layer-items { display: flex; gap: 8px; flex-wrap: wrap; }
+    .layer-item { font-size: 12px; color: #8a9bb0; background: #ffffff08; border: 1px solid #ffffff11; border-radius: 8px; padding: 3px 10px; }
+    .arrow { text-align: center; color: #FF9900; font-size: 14px; margin: 4px 0; }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+    .svc-card { background: #1a2332; border: 1px solid #ffffff11; border-radius: 12px; padding: 0.875rem; }
+    .svc-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .svc-role { font-size: 12px; color: #8a9bb0; line-height: 1.5; margin-bottom: 8px; }
+    .svc-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #FF990022; color: #FF9900; }
+    .tf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+    .tf-file { background: #ffffff08; border: 1px solid #ffffff11; border-radius: 10px; padding: 0.6rem 0.875rem; }
+    .tf-name { font-size: 12px; font-weight: 600; color: #FF9900; font-family: monospace; margin-bottom: 2px; }
+    .tf-desc { font-size: 11px; color: #8a9bb0; }
+    code { background: #ffffff11; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="nav">
+      <span class="nav-brand">&#9729; AWS ECS Demo</span>
+      <div class="nav-links">
+        <a href="/page1" class="btn btn-outline">Page 1 — ECS &amp; Fargate</a>
+        <span class="btn btn-active">Page 2 — Architecture</span>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">MODULE 2</div>
+      <h1>Full AWS architecture</h1>
+      <p>Everything wired together — VPC, ECR, ECS Fargate, ALB, Route 53 and Terraform. All built with raw resources, zero public modules.</p>
+    </div>
+
+    <div class="section-label">Resources created by Terraform</div>
+    <div class="counts">
+      <div class="rc"><div class="rc-num">1</div><div class="rc-label">VPC</div></div>
+      <div class="rc"><div class="rc-num">4</div><div class="rc-label">Subnets</div></div>
+      <div class="rc"><div class="rc-num">1</div><div class="rc-label">NAT GW</div></div>
+      <div class="rc"><div class="rc-num">1</div><div class="rc-label">ALB</div></div>
+      <div class="rc"><div class="rc-num">2</div><div class="rc-label">Target groups</div></div>
+      <div class="rc"><div class="rc-num">2</div><div class="rc-label">IAM roles</div></div>
+      <div class="rc"><div class="rc-num">2</div><div class="rc-label">Tasks</div></div>
+      <div class="rc"><div class="rc-num">1</div><div class="rc-label">ECR repo</div></div>
+    </div>
+
+    <div class="section-label">Network layout — VPC 10.0.0.0/16</div>
+    <div class="card">
+      <div class="layer l-internet">
+        <div class="layer-label">&#127760; Internet</div>
+        <div class="layer-items">
+          <span class="layer-item">Browser / user</span>
+          <span class="layer-item">Route 53 DNS</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595; alias A record</div>
+      <div class="layer l-public">
+        <div class="layer-label">&#127968; Public subnets — us-east-1a 10.0.1.0/24 &amp; us-east-1b 10.0.2.0/24</div>
+        <div class="layer-items">
+          <span class="layer-item">Application Load Balancer</span>
+          <span class="layer-item">NAT Gateway</span>
+          <span class="layer-item">Internet Gateway</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595; security group: ALB only</div>
+      <div class="layer l-private">
+        <div class="layer-label">&#128274; Private subnets — us-east-1a 10.0.11.0/24 &amp; us-east-1b 10.0.12.0/24</div>
+        <div class="layer-items">
+          <span class="layer-item">ECS Fargate task 1</span>
+          <span class="layer-item">ECS Fargate task 2</span>
+          <span class="layer-item">Nginx on port 80</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">AWS services used</div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-name">&#128230; ECR</div>
+        <div class="svc-role">Stores your Docker image privately. ECS pulls from here at task startup.</div>
+        <span class="svc-tag">myapp:latest</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">&#9881; ECS</div>
+        <div class="svc-role">Orchestrates containers. Keeps 2 tasks running and replaces unhealthy ones.</div>
+        <span class="svc-tag">Fargate</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">&#9878; ALB</div>
+        <div class="svc-role">Routes <code>/page1</code> and <code>/page2</code> via path-based listener rules.</div>
+        <span class="svc-tag">path-based</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">&#127760; Route 53</div>
+        <div class="svc-role">Maps your custom domain to the ALB via an alias A record — no IP needed.</div>
+        <span class="svc-tag">alias record</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">&#128202; CloudWatch</div>
+        <div class="svc-role">Captures all Nginx container logs. 7-day retention keeps costs low.</div>
+        <span class="svc-tag">/ecs/ecs-demo</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-name">&#128737; IAM</div>
+        <div class="svc-role">Execution role pulls images from ECR. Task role is the container's runtime identity.</div>
+        <span class="svc-tag">least privilege</span>
+      </div>
+    </div>
+
+    <div class="section-label">Terraform files in this project</div>
+    <div class="tf-grid">
+      <div class="tf-file"><div class="tf-name">main.tf</div><div class="tf-desc">Provider + region config</div></div>
+      <div class="tf-file"><div class="tf-name">vpc.tf</div><div class="tf-desc">VPC, subnets, IGW, NAT, routes</div></div>
+      <div class="tf-file"><div class="tf-name">security_groups.tf</div><div class="tf-desc">ALB + ECS task firewall rules</div></div>
+      <div class="tf-file"><div class="tf-name">iam.tf</div><div class="tf-desc">Execution role + task role</div></div>
+      <div class="tf-file"><div class="tf-name">cloudwatch.tf</div><div class="tf-desc">Log group, 7-day retention</div></div>
+      <div class="tf-file"><div class="tf-name">ecs.tf</div><div class="tf-desc">Cluster, task def, service</div></div>
+      <div class="tf-file"><div class="tf-name">alb.tf</div><div class="tf-desc">ALB, target groups, listeners</div></div>
+      <div class="tf-file"><div class="tf-name">route53.tf</div><div class="tf-desc">DNS alias A record to ALB</div></div>
+      <div class="tf-file"><div class="tf-name">outputs.tf</div><div class="tf-desc">URLs + resource names printed</div></div>
+    </div>
+
+  </div>
+</body>
+</html>
